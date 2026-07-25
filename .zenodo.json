@@ -1,0 +1,28 @@
+{
+  "title": "widaR: window-based Tn5 insertion counting for high-resolution ATAC-seq differential accessibility analysis",
+  "description": "A reusable BAM-to-DAR ATAC-seq workflow that counts Tn5 insertion sites in fixed genomic windows using csaw and performs differential testing with edgeR, with optional RUVs or RUVr adjustment.",
+  "creators": [
+    {
+      "name": "Sheikh, Ahmed Ali",
+      "affiliation": "University of Ottawa, Faculty of Medicine, Department of Biochemistry, Microbiology and Immunology; Éric Poulin Centre for Neuromuscular Disease; Ottawa Institute of Systems Biology"
+    },
+    {
+      "name": "Blais, Alexandre",
+      "affiliation": "University of Ottawa, Faculty of Medicine, Department of Biochemistry, Microbiology and Immunology; Éric Poulin Centre for Neuromuscular Disease; Ottawa Institute of Systems Biology; University of Ottawa Centre for Inflammation, Immunity and Infection",
+      "orcid": "0000-0003-2446-1883"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "upload_type": "software",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "ATAC-seq",
+    "differential accessibility",
+    "Tn5",
+    "csaw",
+    "edgeR",
+    "RUVSeq"
+  ]
+}

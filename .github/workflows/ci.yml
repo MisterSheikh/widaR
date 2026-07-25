@@ -1,0 +1,18 @@
+name: release checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.3"
+      - name: Check repository
+        run: python3 tests/check_repository.py
+      - name: Parse the widaR script
+        run: Rscript -e 'parse(file="widaR.R")'

@@ -1,0 +1,16 @@
+name: widar
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.3
+  - bioconductor-biocparallel=1.36
+  - bioconductor-csaw=1.36
+  - bioconductor-edger=4.0
+  - bioconductor-genomicranges
+  - bioconductor-limma
+  - bioconductor-rtracklayer=1.62
+  - bioconductor-ruvseq=1.36
+  - bioconductor-summarizedexperiment
+  - r-kernsmooth

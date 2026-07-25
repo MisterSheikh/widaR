@@ -1,0 +1,5 @@
+sample_id	condition	replicate	bam
+control_1	control	1	/path/to/control_1.atacshift.bam
+control_2	control	2	/path/to/control_2.atacshift.bam
+treatment_1	treatment	1	/path/to/treatment_1.atacshift.bam
+treatment_2	treatment	2	/path/to/treatment_2.atacshift.bam

@@ -179,10 +179,15 @@ as covariates in the edgeR model.
 
 ## Citation
 
-Citation metadata are provided in `CITATION.cff`. Cite the version used for an
-analysis. Version 1.0.0 is permanently archived at Zenodo:
-<https://doi.org/10.5281/zenodo.21579740>. The concept DOI
-<https://doi.org/10.5281/zenodo.21579739> represents all widaR releases.
+For the scientific method and benchmark, cite:
+
+Sheikh AA, Blais A. Improved sensitivity and resolution of ATAC-seq differential DNA accessibility analysis. *bioRxiv*. 2022. <https://doi.org/10.1101/2022.03.16.484118>.
+
+For the software, cite the version used for the analysis. Citation metadata are provided in `CITATION.cff`.
+
+Version 1.0.0 is permanently archived at Zenodo: <https://doi.org/10.5281/zenodo.21579740>.
+
+The concept DOI <https://doi.org/10.5281/zenodo.21579739> represents all widaR releases.
 
 ## Licence
 

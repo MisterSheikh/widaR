@@ -1,5 +1,7 @@
 # widaR
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21579739.svg)](https://doi.org/10.5281/zenodo.21579739)
+
 **Window and Insertion-based Differential Accessibility in R**
 
 widaR is an R workflow for differential accessibility analysis of paired-end
@@ -177,8 +179,10 @@ as covariates in the edgeR model.
 
 ## Citation
 
-Citation metadata are provided in `CITATION.cff`. A permanent Zenodo DOI will
-be added to the version 1.0.0 release record.
+Citation metadata are provided in `CITATION.cff`. Cite the version used for an
+analysis. Version 1.0.0 is permanently archived at Zenodo:
+<https://doi.org/10.5281/zenodo.21579740>. The concept DOI
+<https://doi.org/10.5281/zenodo.21579739> represents all widaR releases.
 
 ## Licence
 

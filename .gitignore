@@ -12,3 +12,8 @@ __pycache__/
 *.matrix.gz
 .DS_Store
 Rplots.pdf
+
+# Vignette inputs and render byproducts
+vignette/data/
+vignette/*_cache/
+vignette/*_files/

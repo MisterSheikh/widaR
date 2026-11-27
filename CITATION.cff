@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "If you use widaR, please cite the software release and the associated manuscript."
 title: "widaR: window-based Tn5 insertion counting for high-resolution ATAC-seq differential accessibility analysis"
 type: software
-version: 1.0.0
-date-released: 2026-07-25
+version: 1.1.0
+date-released: 2026-11-27
 license: MIT
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.21579740"
-    description: "Zenodo archive of widaR version 1.0.0"
+    value: "10.5281/zenodo.21579739"
+    description: "Zenodo concept DOI for all widaR releases"
 authors:
   - family-names: Sheikh
     given-names: Ahmed Ali

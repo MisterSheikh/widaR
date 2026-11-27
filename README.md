@@ -60,6 +60,22 @@ Rscript my_analysis.R
 Keeping a copy of the edited script with the results provides a direct record
 of the settings used for that analysis.
 
+## Worked example notebook
+
+`vignette/widaR_C2C12_vignette.Rmd` demonstrates the C2C12 myoblast
+differentiation analysis (GSE195612), with explanations, intermediate results
+and diagnostic plots. Open `vignette/widaR_C2C12_vignette.html` in a web
+browser to read the example.
+
+To run the notebook, add the rendering packages to the environment and place
+the BAM files, their indexes and the mm9 blacklist in `vignette/data/`:
+
+```bash
+conda install -n widar -c conda-forge r-rmarkdown pandoc
+cd vignette
+Rscript -e 'rmarkdown::render("widaR_C2C12_vignette.Rmd")'
+```
+
 ## Input files
 
 The sample sheet is tab-delimited and contains four columns:
@@ -185,7 +201,7 @@ Sheikh AA, Blais A. Improved sensitivity and resolution of ATAC-seq differential
 
 For the software, cite the version used for the analysis. Citation metadata are provided in `CITATION.cff`.
 
-Version 1.0.0 is permanently archived at Zenodo: <https://doi.org/10.5281/zenodo.21579740>.
+Version 1.0.0 is permanently archived at Zenodo: <https://doi.org/10.5281/zenodo.21579740>. Later releases, starting with 1.1.0 (which adds the worked-example notebook), are archived under the concept DOI below.
 
 The concept DOI <https://doi.org/10.5281/zenodo.21579739> represents all widaR releases.
 

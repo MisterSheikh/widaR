@@ -60,6 +60,12 @@ SNF counting without RUV adjustment and fragment counting without RUV
 adjustment. All four runs completed and produced the expected results,
 diagnostics and run metadata.
 
+## Worked example
+
+The C2C12 notebook was run across the complete genome using insertion
+counting, efficiency TMM and RUVs k = 2. It reproduced the 37891 DARs reported
+in the manuscript, with identical genomic coordinates.
+
 ## Validation boundary
 
 The repository begins with coordinate-sorted, indexed, ATAC-shifted BAM files.

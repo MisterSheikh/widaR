@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -35,15 +36,34 @@ missing = [path for path in required if not (ROOT / path).is_file()]
 if missing:
     fail("missing required files: " + ", ".join(missing))
 
-for path in ROOT.rglob("*"):
-    if not path.is_file() or ".git" in path.parts:
-        continue
+
+def release_files() -> list[Path]:
+    """List tracked and untracked files that Git would include in the release."""
+    if (ROOT / ".git").exists():
+        listing = subprocess.run(
+            ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+        return [
+            ROOT / name
+            for name in listing.split("\0")
+            if name and (ROOT / name).is_file()
+        ]
+    return [path for path in ROOT.rglob("*") if path.is_file()]
+
+
+for path in release_files():
     if path.stat().st_size > 25 * 1024 * 1024:
         fail(f"release file exceeds 25 MiB: {path.relative_to(ROOT)}")
 
 text_extensions = {
     ".R",
+    ".Rmd",
     ".cff",
+    ".html",
     ".json",
     ".md",
     ".py",
@@ -52,8 +72,8 @@ text_extensions = {
     ".yaml",
     ".yml",
 }
-for path in ROOT.rglob("*"):
-    if not path.is_file() or path.suffix not in text_extensions:
+for path in release_files():
+    if path.suffix not in text_extensions:
         continue
     text = path.read_text(encoding="utf-8", errors="ignore")
     if re.search(r"/home/[A-Za-z0-9._-]+/", text):
@@ -92,6 +112,45 @@ for phrase in [
 ]:
     if phrase not in script:
         fail(f"widaR.R is missing required analysis logic: {phrase}")
+
+# Check the notebook analysis code and setting names against widaR.R.
+vignette = ROOT / "vignette" / "widaR_C2C12_vignette.Rmd"
+if vignette.is_file():
+    chunks = re.findall(
+        r"^```\{r (widaR-[a-z-]+)[^}]*\}\n(.*?)^```$",
+        vignette.read_text(encoding="utf-8"),
+        flags=re.MULTILINE | re.DOTALL,
+    )
+    if not chunks or chunks[0][0] != "widaR-settings":
+        fail("vignette must start its widaR-* chunks with widaR-settings")
+
+    def code_lines(text: str) -> list[str]:
+        return [
+            line.rstrip()
+            for line in text.splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+
+    script_lines = script.splitlines()
+    settings_start = next(
+        i for i, line in enumerate(script_lines) if line.startswith("##### USER SETTINGS")
+    )
+    settings_end = next(
+        i for i, line in enumerate(script_lines) if line.startswith("##### END USER SETTINGS")
+    )
+    if code_lines("\n".join(code for _, code in chunks[1:])) != code_lines(
+            "\n".join(script_lines[settings_end + 1:])):
+        fail("vignette widaR-* chunks differ from widaR.R after USER SETTINGS")
+
+    def settings_shape(text: str) -> list[str]:
+        return [
+            line.split("<-")[0].strip()
+            for line in code_lines(text)
+        ]
+
+    if settings_shape(chunks[0][1]) != settings_shape(
+            "\n".join(script_lines[settings_start:settings_end + 1])):
+        fail("vignette settings chunk does not match the widaR.R settings block")
 
 environment = (ROOT / "environment.yml").read_text(encoding="utf-8")
 if "r-kernsmooth" not in environment:
